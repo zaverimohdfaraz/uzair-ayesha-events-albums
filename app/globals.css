@@ -196,8 +196,5 @@ body:has(main[data-theme=nikah]){--glow:#fff;--bg:#fff;--deep:#f6f2ec;--gold:#8a
 [data-theme] .uploader{gap:10px}
 [data-theme] .uploader .section{margin-top:18px}
 [data-theme] .btn{padding:13px}
-/* readability: solid back links over the flowers, an empty progress bar that looks empty, a clear corner for the admin title */
-.back{background:var(--bg);border:1px solid var(--line)}
-progress,progress::-webkit-progress-bar{background:var(--field)}
-progress{border:1px solid var(--line)}
-body:has(.admin) .flowers.top{display:none}
+.up{display:inline-block;width:1.1em;height:1.1em;margin-right:7px;vertical-align:-.18em}
+.decor .flowers.bottom{width:min(30vw,240px);opacity:.45}

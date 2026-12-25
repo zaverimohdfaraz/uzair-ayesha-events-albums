@@ -5,6 +5,7 @@ import useClock from "./useClock";
 import Reveal from "./Reveal";
 import Gallery from "./Gallery";
 import { Lanterns } from "./Decor";
+import UploadIcon from "./UploadIcon";
 import { COUPLE, EVENTS, REVEAL_AT } from "@/lib/config";
 
 export default function Home() {
@@ -21,7 +22,7 @@ export default function Home() {
             <span className="info">
               <span className="name">{e.title}</span>
             </span>
-            <span className="go">Upload</span>
+            <span className="go"><UploadIcon />Upload</span>
           </Link>
         );
       })}

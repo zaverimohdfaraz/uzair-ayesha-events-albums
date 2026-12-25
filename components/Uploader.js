@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { prepare } from "./prepare";
+import UploadIcon from "./UploadIcon";
 import { REVEAL_TEXT } from "@/lib/config";
 
 // XHR instead of fetch, because it reports upload progress.
@@ -69,7 +70,7 @@ export default function Uploader({ event, revealed }) {
       <h2 className="section">Share your moments</h2>
       <input className="field" aria-label="Your name" placeholder="Your name (optional)" maxLength={30} value={name} onChange={(e) => setName(e.target.value)} />
       <label className={`btn ${busy ? "off" : ""}`}>
-        Choose photos & videos
+        <UploadIcon />Choose photos & videos
         <input type="file" accept="image/*,video/*" multiple disabled={busy} onChange={pick} />
       </label>
       <label className={`btn ghost ${busy ? "off" : ""}`}>
