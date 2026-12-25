@@ -113,7 +113,7 @@ footer{position:relative;z-index:1;padding-bottom:120px}
 .event .script{color:var(--name)}
 .reveal{box-shadow:0 10px 30px rgba(168,123,69,.18)}
 @media (prefers-reduced-motion:reduce){.petal{display:none}.lantern{animation:none}}
-.back{position:relative;z-index:1;display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+.back{position:relative;z-index:1;display:inline-block;background:var(--card);border-radius:99px;padding:6px 14px}
 /* one colour theme per event page (Nikah keeps the peach base) */
 body:has(main[data-theme=haldi]){--glow:#fff6c9;--bg:#ffe27a;--deep:#f6c531;--gold:#6e4c00;--gold2:#a87600;--name:#7a5200;--cream:#4a3300;--line:rgba(122,82,0,.45);--card:rgba(255,252,232,.78);--field:#fffdf2;--btn1:#8f6200;--btn2:#6e4a00;--btntext:#fff8dc}
 body:has(main[data-theme=dhamaal]){color-scheme:dark;--glow:#2a2320;--bg:#141110;--deep:#050404;--gold:#d9b36c;--gold2:#c99c5e;--name:#eccb85;--cream:#f6ead6;--line:rgba(217,179,108,.45);--card:rgba(255,236,200,.07);--field:#221d1a;--btn1:#ecd093;--btn2:#b98d47;--btntext:#1b1308}
@@ -146,7 +146,58 @@ body:has(main[data-theme=nikah]){--glow:#fff;--bg:#fff;--deep:#f6f2ec;--gold:#8a
 .t-nikah .date{background:#fff;color:#5a3f2c}
 .t-walima .date{background:#73172d;color:#fdeee2}
 .home .event,.home .steps li,.home .reveal{background:rgba(22,79,66,.94)}
-/* the empty part of a progress bar must not look full, and the admin title needs a clear corner */
+/* home hero: the sketch in a gold arch */
+.home .hero{padding-top:14px}
+.home .logo{width:64px;margin-bottom:0}
+.home .bismillah{font-size:19px;margin:0 0 8px}
+.home .frame{width:min(68%,260px);height:300px;margin:0 auto 10px;border:1.5px solid var(--gold2);border-radius:50% 50% 16px 16px/40% 40% 16px 16px;background:radial-gradient(ellipse at 50% 45%,rgba(255,236,190,.22),transparent 70%);box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--line),0 0 40px rgba(240,212,154,.18);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.home .couple{margin:0;height:284px;width:auto}
+.home .lantern{top:-16px;height:150px}
+.home .lantern.l{left:calc(50% - 170px)}
+.home .lantern.r{right:calc(50% - 170px)}
+.home .lead{font-size:15px;margin:10px auto 14px}
+
+:is(.home,[data-theme]) .reveal{margin-top:22px;padding:14px 12px}
+:is(.home,[data-theme]) .reveal>p{font-size:14px}
+:is(.home,[data-theme]) .reveal strong{font-size:18px;margin:4px 0 10px}
+:is(.home,[data-theme]) .count b{font-size:19px}
+:is(.home,[data-theme]) .count div{padding:4px 2px}
+:is(.home,[data-theme]) .reveal .small{font-size:12.5px}
+.home .hero,.home .lead,.home .event,.home .reveal:not(.open){animation:rise .8s ease both}
+.home .lead{animation-delay:.25s}
+.home .event:nth-child(1){animation-delay:.35s}
+.home .event:nth-child(2){animation-delay:.45s}
+.home .event:nth-child(3){animation-delay:.55s}
+.home .event:nth-child(4){animation-delay:.65s}
+:is(.home,[data-theme]) .reveal:not(.open){animation-delay:.75s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.home .hero,.home .lead,.home .event,.home .reveal:not(.open){animation:none}}
+/* home boxes: ivory arch tiles, two by two */
+.home .events{grid-template-columns:1fr 1fr;gap:14px 12px;max-width:440px;margin:0 auto}
+.home .event{position:relative;flex-direction:column;justify-content:flex-end;gap:9px;text-align:center;padding:18px 8px 14px;color:#10443a;background:linear-gradient(180deg,#fffaf0,#f8ecd4);border:1px solid var(--gold2);border-radius:50% 50% 18px 18px/34% 34% 18px 18px;box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.home .event::before{content:"";position:absolute;inset:5px;border:1px solid rgba(168,123,69,.45);border-radius:50% 50% 13px 13px/34% 34% 13px 13px;pointer-events:none}
+.home .event .date{width:62px;height:62px;min-width:0;padding:0;justify-content:center;border-radius:50%;border:2px solid var(--gold2);box-shadow:0 0 0 4px rgba(201,156,94,.22)}
+.home .event .info{flex:none}
+.home .event .name{font-size:17px;white-space:nowrap}
+.home .event .go{background:#10443a;color:#f7e3ae;padding:7px 24px}
+.home .event:active{transform:scale(.97)}
+:is(.home,[data-theme]) .reveal:not(.open){background:none;border:0;outline:0;box-shadow:none;border-radius:0;margin:26px 0 0;padding:0}
+:is(.home,[data-theme]) .reveal:not(.open)::before{content:"◆";display:block;margin-bottom:10px;color:var(--gold2);font-size:12px;background:linear-gradient(90deg,transparent,var(--line) 30%,transparent 46%,transparent 54%,var(--line) 70%,transparent) center/100% 1px no-repeat}
+:is(.home,[data-theme]) .reveal:not(.open) .count{gap:0;max-width:360px;margin:6px auto 10px}
+:is(.home,[data-theme]) .reveal:not(.open) .count div{border:0;border-radius:0}
+:is(.home,[data-theme]) .reveal:not(.open) .count div+div{border-left:1px solid var(--line)}
+:is(.home,[data-theme]) .reveal:not(.open) .count b{font-size:28px;color:var(--name)}
+/* event pages: short header so the upload buttons are on the first screen */
+[data-theme] .back{padding:3px 12px;font-size:14px}
+[data-theme] .hero.arch{padding:20px 14px 12px;margin-top:4px;border-radius:50% 50% 18px 18px/30% 30% 18px 18px}
+[data-theme] .hero p{margin:0}
+[data-theme] .hero h1{font-size:28px}
+[data-theme] .small-logo{width:42px;margin-bottom:2px}
+[data-theme] .uploader{gap:10px}
+[data-theme] .uploader .section{margin-top:18px}
+[data-theme] .btn{padding:13px}
+/* readability: solid back links over the flowers, an empty progress bar that looks empty, a clear corner for the admin title */
+.back{background:var(--bg);border:1px solid var(--line)}
 progress,progress::-webkit-progress-bar{background:var(--field)}
 progress{border:1px solid var(--line)}
 body:has(.admin) .flowers.top{display:none}

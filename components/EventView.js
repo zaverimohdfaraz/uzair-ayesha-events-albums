@@ -4,7 +4,6 @@ import useClock from "./useClock";
 import Reveal from "./Reveal";
 import Uploader from "./Uploader";
 import Gallery from "./Gallery";
-import Ornament from "./Ornament";
 import { COUPLE, EVENTS, REVEAL_AT, opensAt } from "@/lib/config";
 
 export default function EventView({ event, alwaysOpen }) {
@@ -22,11 +21,10 @@ export default function EventView({ event, alwaysOpen }) {
         <p>{e.when}</p>
         {e.venue && <p className="small">{e.venue}</p>}
       </header>
-      <Reveal now={now} />
-      {open && <Gallery event={event} />}
-      {open && <Ornament />}
       {canUpload ? <Uploader event={event} revealed={open} />
         : now !== null && <p className="notice">Uploads for {e.title} open on {e.when.split(" · ")[0]}.</p>}
+      <Reveal now={now} />
+      {open && <Gallery event={event} />}
     </main>
   );
 }

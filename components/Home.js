@@ -34,6 +34,9 @@ export default function Home() {
         <Lanterns />
         <img className="logo" src="/art/logo.png" alt="U A monogram" width="242" height="292" />
         <p className="bismillah" lang="ar" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+        <div className="frame">
+          <img className="couple" src="/art/couple-cream.webp" alt="Sketch of the bride and groom exchanging rings" width="890" height="1330" />
+        </div>
         <h1>{COUPLE}</h1>
         <p className="eyebrow">Wedding photo &amp; video album</p>
       </header>
@@ -52,18 +55,11 @@ export default function Home() {
         </>
       ) : (
         <>
-          <p className="lead">Clicked photos or videos at our celebrations? <b>Upload them here.</b></p>
-          <ol className="steps">
-            <li><b>1</b><span>Tap your event</span></li>
-            <li><b>2</b><span>Choose photos or open camera</span></li>
-            <li><b>3</b><span>Everyone sees them on 12 Jan</span></li>
-          </ol>
-          <h2 className="section">Choose your event</h2>
+          <p className="lead">Tap your event and upload your <b>photos &amp; videos</b></p>
           {cards}
           <Reveal now={now} />
         </>
       )}
-      <img className="couple" src="/art/couple-cream.webp" alt="Sketch of the bride and groom exchanging rings" width="445" height="814" />
     </main>
   );
 }
