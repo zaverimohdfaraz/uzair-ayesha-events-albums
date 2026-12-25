@@ -7,7 +7,7 @@ export async function POST(req) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0] || "local";
   const recent = (tries.get(ip) || []).filter((t) => Date.now() - t < 600000);
   if (recent.length >= 8) return Response.json({ error: "Too many tries. Wait 10 minutes." }, { status: 429 });
-  const { password } = await req.json().catch(() => ({}));
+  const { password } = (await req.json().catch(() => null)) ?? {};
   if (!passwordOk(password)) {
     tries.set(ip, [...recent, Date.now()]);
     await new Promise((r) => setTimeout(r, 1500));

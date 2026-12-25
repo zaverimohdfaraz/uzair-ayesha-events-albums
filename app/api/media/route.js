@@ -40,7 +40,7 @@ export async function GET(req) {
         hidden: hidden.has(id),
       };
     }));
-    return Response.json({ locked: false, items, total: media.length }, { headers: { "Cache-Control": "no-store" } });
+    return Response.json({ locked: false, admin, items, total: media.length }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
     console.error(e);
     return Response.json({ error: "Storage is not reachable" }, { status: 500 });

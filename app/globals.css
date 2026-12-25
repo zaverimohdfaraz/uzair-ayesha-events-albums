@@ -113,7 +113,7 @@ footer{position:relative;z-index:1;padding-bottom:120px}
 .event .script{color:var(--name)}
 .reveal{box-shadow:0 10px 30px rgba(168,123,69,.18)}
 @media (prefers-reduced-motion:reduce){.petal{display:none}.lantern{animation:none}}
-.back{position:relative;z-index:1;display:inline-block;background:var(--card);border-radius:99px;padding:6px 14px}
+.back{position:relative;z-index:1;display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 14px}
 /* one colour theme per event page (Nikah keeps the peach base) */
 body:has(main[data-theme=haldi]){--glow:#fff6c9;--bg:#ffe27a;--deep:#f6c531;--gold:#6e4c00;--gold2:#a87600;--name:#7a5200;--cream:#4a3300;--line:rgba(122,82,0,.45);--card:rgba(255,252,232,.78);--field:#fffdf2;--btn1:#8f6200;--btn2:#6e4a00;--btntext:#fff8dc}
 body:has(main[data-theme=dhamaal]){color-scheme:dark;--glow:#2a2320;--bg:#141110;--deep:#050404;--gold:#d9b36c;--gold2:#c99c5e;--name:#eccb85;--cream:#f6ead6;--line:rgba(217,179,108,.45);--card:rgba(255,236,200,.07);--field:#221d1a;--btn1:#ecd093;--btn2:#b98d47;--btntext:#1b1308}
@@ -138,7 +138,7 @@ body:has(main[data-theme=nikah]){--glow:#fff;--bg:#fff;--deep:#f6f2ec;--gold:#8a
 .event small{font-size:13px;opacity:.9}
 .event .date{font-size:11px;min-width:54px}
 .event .date b{font-size:22px}
-.event .go{font-size:28px;line-height:1}
+.event .go{font-size:14px;font-weight:600;padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,var(--btn1),var(--btn2));color:var(--btntext)}
 .home .event{background:var(--card);color:var(--cream);border-color:var(--line);box-shadow:none}
 .event .date{border:1px solid var(--gold2)}
 .t-dhamaal .date{background:#0d0b0a;color:#f2d99c}
@@ -146,3 +146,7 @@ body:has(main[data-theme=nikah]){--glow:#fff;--bg:#fff;--deep:#f6f2ec;--gold:#8a
 .t-nikah .date{background:#fff;color:#5a3f2c}
 .t-walima .date{background:#73172d;color:#fdeee2}
 .home .event,.home .steps li,.home .reveal{background:rgba(22,79,66,.94)}
+/* the empty part of a progress bar must not look full, and the admin title needs a clear corner */
+progress,progress::-webkit-progress-bar{background:var(--field)}
+progress{border:1px solid var(--line)}
+body:has(.admin) .flowers.top{display:none}

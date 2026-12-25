@@ -5,7 +5,7 @@ import useClock from "./useClock";
 import Reveal from "./Reveal";
 import Gallery from "./Gallery";
 import { Lanterns } from "./Decor";
-import { COUPLE, EVENTS, REVEAL_AT, opensAt } from "@/lib/config";
+import { COUPLE, EVENTS, REVEAL_AT } from "@/lib/config";
 
 export default function Home() {
   const now = useClock();
@@ -15,16 +15,13 @@ export default function Home() {
   const cards = (
     <nav className="events">
       {Object.entries(EVENTS).map(([slug, e]) => {
-        const started = now !== null && now >= opensAt(e);
-        const today = started && now < opensAt(e) + 86400000;
         return (
           <Link key={slug} href={`/${slug}`} className={`event t-${slug}`}>
             <span className="date"><b>{e.day}</b>Jan</span>
             <span className="info">
               <span className="name">{e.title}</span>
-              <small>{today ? "Today · tap to upload" : started || open ? "Tap to add photos" : `Uploads open ${e.day} January`}</small>
             </span>
-            <span className="go" aria-hidden="true">›</span>
+            <span className="go">Upload</span>
           </Link>
         );
       })}

@@ -59,11 +59,13 @@ function Panel() {
       return false;
     }
   }, []);
+  useEffect(() => { load(); }, [load]);
+  // No refresh while a photo is open, so it can't change just before Hide or Delete is tapped.
   useEffect(() => {
-    load();
+    if (open !== null) return;
     const t = setInterval(() => !document.hidden && load(), 120000);
     return () => clearInterval(t);
-  }, [load]);
+  }, [load, open]);
 
   if (!all) return <main><p className="notice">{note || "Loading the album…"}</p></main>;
 

@@ -11,12 +11,12 @@ let used = { bytes: 0, at: 0 };
 const fail = (error, status = 400) => Response.json({ error }, { status });
 
 export async function POST(req) {
-  const { event, name, type, size, thumbSize } = await req.json().catch(() => ({}));
+  const { event, name, type, size, thumbSize } = (await req.json().catch(() => null)) ?? {};
   const ev = Object.hasOwn(EVENTS, event) && EVENTS[event];
   if (!ev) return fail("Unknown event");
   if (process.env.UPLOADS_ALWAYS_OPEN !== "1" && Date.now() < opensAt(ev))
     return fail(`Uploads for ${ev.title} open on ${ev.when}.`, 403);
-  const ext = TYPES[type];
+  const ext = typeof type === "string" && Object.hasOwn(TYPES, type) && TYPES[type];
   if (!ext) return fail("Only photos and videos can be uploaded.");
   const max = type.startsWith("video/") ? MAX_VIDEO : MAX_PHOTO;
   if (!Number.isInteger(size) || size <= 0 || size > max) return fail(`File is too large (limit ${max / 1048576} MB).`);
