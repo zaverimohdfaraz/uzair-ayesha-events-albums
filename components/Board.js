@@ -5,7 +5,7 @@ import QRCode from "qrcode";
 import { COUPLE, EVENTS, PROMISE, REVEAL_TEXT } from "@/lib/config";
 
 const W = 2970, H = 4200; // A-series shape: prints sharp up to A2
-const GOLD = "#8a5f30", CREAM = "#5a3f2c", NAME = "#9c6f3c", DARK = "#5a3f2c"; // accent, main text, names, link
+const GOLD = "#e6c583", CREAM = "#f8f1e2", NAME = "#f2d99c", DARK = "#4a2f1c"; // accent, main text, names, link
 const SERIF = '"Cormorant Garamond"', SCRIPT = '"Parisienne"';
 
 function text(g, value, y, px, { font = SERIF, weight = 600, color = CREAM, x = W / 2, width = W - 480 } = {}) {
@@ -37,14 +37,14 @@ const picture = (src) =>
 
 async function paint(canvas, link) {
   await Promise.all([`600 100px ${SERIF}`, `400 100px ${SCRIPT}`].map((f) => document.fonts.load(f)));
-  const [top, bottom, logo, couple] = await Promise.all(["flowers-top.webp", "flowers-bottom.webp", "logo.png", "couple.webp"].map((f) => picture(`/art/${f}`)));
+  const [top, bottom, logo, couple] = await Promise.all(["flowers-top.webp", "flowers-bottom.webp", "logo.png", "couple-cream.webp"].map((f) => picture(`/art/${f}`)));
   canvas.width = W;
   canvas.height = H;
   const g = canvas.getContext("2d");
   const bg = g.createRadialGradient(W / 2, H * 0.35, 100, W / 2, H * 0.4, H * 0.75);
-  bg.addColorStop(0, "#fcefe4");
-  bg.addColorStop(0.6, "#f7e1d3");
-  bg.addColorStop(1, "#efd0bd");
+  bg.addColorStop(0, "#1b5a4a");
+  bg.addColorStop(0.6, "#10443a");
+  bg.addColorStop(1, "#07251f");
   g.fillStyle = bg;
   g.fillRect(0, 0, W, H);
   g.strokeStyle = "#c99c5e";
@@ -75,12 +75,12 @@ async function paint(canvas, link) {
   g.lineWidth = 10;
   g.stroke();
   const qr = document.createElement("canvas");
-  await QRCode.toCanvas(qr, link, { width: 1260, margin: 2, errorCorrectionLevel: "H", color: { dark: "#4a2f1c", light: "#fffaf4" } });
+  await QRCode.toCanvas(qr, link, { width: 1260, margin: 2, errorCorrectionLevel: "H", color: { dark: "#0b2e26", light: "#fffaf4" } });
   g.drawImage(qr, (W - 1260) / 2, 1370, 1260, 1260);
   text(g, link.replace(/^https?:\/\//, "").replace(/\/$/, ""), 2680, 62, { color: DARK, width: w - 100 });
 
   // couple sketch, with two events on each side
-  draw(couple, (W - 440) / 2, 2750, 440);
+  draw(couple, (W - 440) / 2, 2765, 440);
   Object.values(EVENTS).forEach((e, i) => {
     const cx = i < 2 ? 700 : W - 700, cy = 2980 + (i % 2) * 330;
     text(g, e.title, cy, 130, { font: SCRIPT, weight: 400, x: cx, width: 760, color: NAME });

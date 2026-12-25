@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import EventView from "@/components/EventView";
 import { EVENTS } from "@/lib/config";
 
-const BAR = { dhamaal: "#141110", haldi: "#ffe27a", nikah: "#f7e1d3", walima: "#681426" };
+const BAR = { dhamaal: "#141110", haldi: "#ffe27a", nikah: "#ffffff", walima: "#681426" };
 
 export async function generateViewport({ params }) {
   return { themeColor: BAR[(await params).event] };

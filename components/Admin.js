@@ -114,7 +114,7 @@ function Panel() {
         setBusy(`Preparing download ${n + 1} of ${parts.length}…`);
         async function* files() {
           for (const m of part) {
-            const r = await fetch(m.url);
+            const r = await fetch(m.url, { cache: "no-store" }); // a copy cached by <img> has no CORS headers
             if (!r.ok) throw new Error();
             yield { name: m.file, input: r };
           }
